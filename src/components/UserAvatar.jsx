@@ -5,19 +5,24 @@ export default function UserAvatar({ uid }) {
 
   useEffect(() => {
     async function getUser() {
-      // UDSKIFT [dit-projekt-navn] med dit faktiske Firebase projekt navn!
-      const url = `https://[dit-projekt-navn]-default-rtdb.firebaseio.com/users/${uid}.json`;
+      const url = `https://fir-opgave-29-09-25-default-rtdb.europe-west1.firebasedatabase.app/users/${uid}.json`;
       const response = await fetch(url);
       const data = await response.json();
       console.log("User data:", data);
       setUser(data);
     }
     getUser();
-  }, [uid]); // KRITISK: uid i dependency array!
-
+  }, [uid]);
   return (
-    <div>
-      <h1>Userinfo kommer her! (uid: {uid})</h1>
+    <div className="Avatar">
+      <img
+        src={user?.image || "https://placehold.co/50x50.webp"}
+        alt={user?.name || "User"}
+      />
+      <span>
+        <h3>{user?.name || "Loading..."}</h3>
+        <p>{user?.title || ""}</p>
+      </span>
     </div>
   );
 }
